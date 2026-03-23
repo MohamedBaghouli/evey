@@ -1,0 +1,27 @@
+/* Section5.css */
+
+/* Keyframes for continuous scrolling */
+@keyframes continuousMovement {
+  0% {
+    transform: translateX(0); /* Start at the beginning */
+  }
+  100% {
+    transform: translateX(-50%); /* Move to the halfway point */
+  }
+}
+
+/* Logo container styling */
+.logo-container {
+  display: flex;
+  justify-content: flex-start; /* Align logos to the start */
+  align-items: center;
+  gap: 60px; /* Space between logos */
+  animation: continuousMovement 15s linear infinite; /* Adjust duration for smoothness */
+  width: max-content; /* Ensure the container is wide enough */
+}
+
+/* Ensure the container hides overflow */
+.logo-scroll-wrapper {
+  overflow: hidden;
+  width: 100%;
+}

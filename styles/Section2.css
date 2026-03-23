@@ -1,0 +1,171 @@
+body {
+    margin: 0;
+    overflow: hidden; /* Prevent default body scrolling */
+  }
+
+  .app1 {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(76, 179, 122, 0.00) 0%, #4CB37A 100%), #FFF;
+  z-index: 2;
+}
+
+.background-video1 {
+  opacity:0.3 ;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures video covers the entire viewport */
+  z-index:1; /* Pushes the video behind other content */
+}
+
+
+/* App.css */
+
+
+/* Default state for content */
+.content {
+  position: relative;
+  color: rgb(0, 0, 0);
+ /* Center items horizontally */
+  
+  margin-top: 10vh;
+  z-index: 3;
+  opacity: 0; /* Start hidden */
+  transform: translateY(40px); /* Start below the viewport */
+  transition: opacity 1s ease, transform 1s ease; /* Smooth transition */
+  text-align: left; /* Align text to the left */
+}
+/* When in view, apply animation */
+.content.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.content h1 {
+  font-size: 3rem;
+  margin-bottom: -1rem;
+  margin-left: 15px;
+  max-width: 600px;
+}
+
+.content p {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  max-width: 600px;
+  margin-left: 30px;
+
+}
+.content-body{
+  display: flex;
+  gap: 350px; 
+}
+.hr-container img{
+  max-width: 480px; /* Adjust image size */
+  height: auto; /
+}
+.hr-container{
+  display: block;
+  gap: px;
+}
+
+.img2 {
+  opacity: 0;
+  margin-left: -450px;
+  margin-top: -255px;
+  transform: translateY(150px); /* Start slightly above */
+  transition: opacity 1s ease, transform 1s ease;
+}
+.img2.animate{
+  opacity: 1;
+  opacity: 1; /* Fade in */
+  transform: translateY(0);
+  
+}
+
+
+
+.button-container {
+  margin-top: 20px;
+  display: flex;
+  gap: 15px;
+  
+  
+}
+
+/* Keyframes for border color animation */
+@keyframes borderColorAnimation {
+  0% {
+    border-color: #004c66;
+  }
+  50% {
+    border-color: #4CB37A;
+  }
+  100% {
+    border-color: #004c66;
+  }
+}
+
+/* General button styles */
+.btn {
+  padding: 10px 20px;
+  border: 2px solid transparent; /* Add a border for animation */
+  border-radius: 5px;
+  font-size: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease; /* Smooth scaling and color transitions */
+}
+
+/* Primary button styles */
+.btn-primary {
+  background-color: #004c66;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #003348;
+  animation: borderColorAnimation 1s infinite; /* Apply border animation */
+  transform: scale(1.1); /* Slightly increase size */
+}
+
+
+.btn-secondary {
+  background-color: #e6e6e6;
+  color: #003348;
+  border-color: #cccccc; 
+}
+
+.btn-secondary:hover {
+  background-color: #cccccc;
+  animation: borderColorAnimation 1s infinite; 
+  transform: scale(1.1); 
+}
+
+.arrow{
+  margin-top: 10px;
+  margin-left: 75px;
+  
+}
+@keyframes flashing {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+
+.arrow img {
+  height: 120px;
+  width: auto;
+  animation: flashing 2s infinite; 
+  
+}
